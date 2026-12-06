@@ -1,37 +1,27 @@
-using Aplication;
-using Infraestricture.Persistencia.DBContext.AppDBContext;
-using Infraestructure;
-using Infrastructure;
-using Microsoft.EntityFrameworkCore;
+using Application;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString =
-    builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Connection string not found");
+//var connectionString =
+//    builder.Configuration.GetConnectionString("DefaultConnection")
+//    ?? throw new InvalidOperationException("Connection string not found");
 
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString)
-);
+//builder.Services.AddDbContext<ApplicationDbContext>(options =>
+//    options.UseSqlServer(connectionString)
+//);
 
 var services = builder.Services;
 
 //Conexion BBDD
 
 // Application
-services.AddMediatR(cfg =>
+builder.Services.AddMediatR(cfg =>
 {
-    cfg.RegisterServicesFromAssembly(typeof(ApplicationAssemblyMarker).Assembly);
+    cfg.RegisterServicesFromAssembly(
+        typeof(ApplicationAssemblyMarker).Assembly);
 });
 
-// Infrastructure (Handlers de integración)
-services.AddMediatR(cfg =>
-{
-    cfg.RegisterServicesFromAssembly(typeof(InfraAssemblyMarker).Assembly);
-});
 
-// Repositorios, RabbitPublisher, EF, etc
-builder.Services.AddInfrastructure();
 
 
 builder.Services.AddControllers();
