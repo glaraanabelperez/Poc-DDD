@@ -1,5 +1,6 @@
-﻿namespace Application;
-
-public class ApplicationAssemblyMarker
+﻿namespace Aplication
 {
+    public class ApplicationAssemblyMarker
+    {
+    }
 }

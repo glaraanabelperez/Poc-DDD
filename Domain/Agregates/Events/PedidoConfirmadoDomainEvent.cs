@@ -2,8 +2,8 @@
 
 namespace Domain.Agregates.Events
 {
-    public record PedidoConfirmadoEvent(
-                 int ProductoId,
+    public record PedidoConfirmadoDomainEvent(
+                 Pedido Pedido,
                  DateTimeOffset OccurredOn
             ) : IDomainEvents;
 }

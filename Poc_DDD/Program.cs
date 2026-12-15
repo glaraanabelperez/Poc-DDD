@@ -1,18 +1,19 @@
-using Application;
+using Aplication;
+using Aplication.DomainEvents;
+using Aplication.Pedidos.Interface;
+using Infra;
+using Infra.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//var connectionString =
-//    builder.Configuration.GetConnectionString("DefaultConnection")
-//    ?? throw new InvalidOperationException("Connection string not found");
 
-//builder.Services.AddDbContext<ApplicationDbContext>(options =>
-//    options.UseSqlServer(connectionString)
-//);
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("No se encontró la cadena DefaultConnection.");
 
-var services = builder.Services;
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
-//Conexion BBDD
 
 // Application
 builder.Services.AddMediatR(cfg =>
@@ -20,7 +21,18 @@ builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(
         typeof(ApplicationAssemblyMarker).Assembly);
 });
+builder.Services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
+builder.Services.AddScoped<IUnitOfWork>(serviceProvider =>
+serviceProvider.GetRequiredService<ApplicationDbContext>());
 
+
+//Infra
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(
+        typeof(InfraAssemblyMarker).Assembly);
+});
+builder.Services.AddScoped<IPedidoRepository, PedidoRepository>();
 
 
 

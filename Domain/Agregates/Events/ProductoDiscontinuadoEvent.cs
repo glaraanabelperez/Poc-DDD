@@ -1,9 +1,9 @@
-﻿using Common;
+﻿//using Common;
 
-namespace Domain.Agregates.Events
-{
-    public record ProductoDiscontinuadoEvent(
-                     int ProductoId,
-                     DateTimeOffset OccurredOn
-                ) : IDomainEvents;
-}
+//namespace Domain.Agregates.Events
+//{
+//    public record ProductoDiscontinuadoEvent(
+//                     int ProductoId,
+//                     DateTimeOffset OccurredOn
+//                ) : IDomainEvents;
+//}

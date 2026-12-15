@@ -25,7 +25,6 @@ namespace Domain.Agregates
         public IReadOnlyCollection<PedidoItem> Items => _items; //Acceso externo
         public FormaPago FormaPago { get; private set; }
         public bool Confirmado { get; private set; }
-        public decimal Total => _items.Sum(item => item.Cantidad * item.PrecioUnitario); //
 
         public Pedido(FormaPago formaPago) 
         {
@@ -37,11 +36,11 @@ namespace Domain.Agregates
         }
 
     
-        public void Confirmar(int id) //Confirmacion y uso de eventos de dominio
+        public void Confirmar(Pedido pedido) //Confirmacion y uso de eventos de dominio
         {
             Confirmado = true;
             AddDomainEvent(
-                new PedidoConfirmadoEvent(id, DateTimeOffset.Now)); //Guarda Evento de la clase padre Agregate
+                new PedidoConfirmadoDomainEvent(pedido, DateTimeOffset.Now)); //Guarda Evento de la clase padre Agregate
         }
 
         

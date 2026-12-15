@@ -1,9 +1,4 @@
 ﻿using Common;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Domain.Agregates
 {
@@ -21,7 +16,6 @@ namespace Domain.Agregates
 
             public int Cantidad { get; private set; }
 
-            public decimal PrecioUnitario { get; private set; }
 
             private PedidoItem() { }
 
@@ -29,7 +23,11 @@ namespace Domain.Agregates
             {
                 ProductoId = productoId;
                 Cantidad = cantidad;
-                PrecioUnitario = precioUnitario;
+            }
+
+            public void ActualizarCantidad(int nuevaCantidad)
+            {
+                Cantidad = nuevaCantidad;
             }
         }
     }
