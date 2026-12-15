@@ -17,10 +17,6 @@ public class PedidoItemConfiguration : IEntityTypeConfiguration<PedidoItems.Pedi
         builder.Property(item => item.Cantidad)
             .IsRequired();
 
-        builder.Property(item => item.PrecioUnitario)
-            .HasPrecision(18, 2)
-            .IsRequired();
-
         builder.HasOne<Product>()
             .WithMany()
             .HasForeignKey(item => item.ProductoId)

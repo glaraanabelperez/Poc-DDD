@@ -73,7 +73,7 @@ public class CrearPedidoHandler: IRequestHandler<CrearPedidoCommand, CrearPedido
 
 
         // 6. Devolver el resultado
-        return new CrearPedidoResult(pedido.Id,pedido.Total);
+        return new CrearPedidoResult(pedido.Id);
 
     }
 }

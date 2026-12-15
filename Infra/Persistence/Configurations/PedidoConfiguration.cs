@@ -23,7 +23,6 @@ public class PedidoConfiguration : IEntityTypeConfiguration<Pedido>
             .HasMaxLength(50)
             .IsRequired();
 
-        builder.Ignore(pedido => pedido.Total);
         builder.Ignore(pedido => pedido.DomainEvents);
 
         builder.HasMany(pedido => pedido.Items)

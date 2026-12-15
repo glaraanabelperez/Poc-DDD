@@ -58,10 +58,6 @@ namespace Infra.Persistence.Migrations
                     b.Property<int?>("PedidoId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("PrecioUnitario")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)");
-
                     b.Property<int>("ProductoId")
                         .HasColumnType("int");
 

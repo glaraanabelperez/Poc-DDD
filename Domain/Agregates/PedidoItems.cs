@@ -19,7 +19,7 @@ namespace Domain.Agregates
 
             private PedidoItem() { }
 
-            public PedidoItem(int productoId, int cantidad, decimal precioUnitario)
+            public PedidoItem(int productoId, int cantidad)
             {
                 ProductoId = productoId;
                 Cantidad = cantidad;
