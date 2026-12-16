@@ -1,7 +1,7 @@
-﻿
+
 DESARROLLO Y POC EN PROCESO
 
-📘  ## POC – .NET Core | DDD + CQRS + RabbitMQ + EF Core
+📘  ## POC – .NET Core | DDD + CQRS + EF Core
 
 
 
@@ -76,7 +76,7 @@ El controller recibe un POST /products.
 
 El Handler:
 
-Valida reglas.
+Valida reglas
 
 Crea el agregado Pedido.
 
