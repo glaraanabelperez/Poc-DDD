@@ -1,4 +1,4 @@
-﻿using Common;
+﻿using Common.Entidad;
 using Domain.Agregates;
 
 namespace Aplication.Pedidos.Interface

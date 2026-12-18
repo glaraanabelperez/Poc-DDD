@@ -21,6 +21,7 @@ builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(
         typeof(ApplicationAssemblyMarker).Assembly);
 });
+
 builder.Services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
 builder.Services.AddScoped<IUnitOfWork>(serviceProvider =>
 serviceProvider.GetRequiredService<ApplicationDbContext>());

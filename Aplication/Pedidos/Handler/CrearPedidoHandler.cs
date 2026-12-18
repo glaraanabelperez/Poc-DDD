@@ -2,23 +2,22 @@
 using Aplication.Pedidos.Command;
 using Aplication.Pedidos.Interface;
 using Domain.Agregates;
-using Domain.ValueObject;
 using MediatR;
 using static Domain.Agregates.PedidoItems;
 
 namespace Application.Pedidos.Handler;
 
 /*
-MediatR: Libreria
-IRequestHandler: Define el contrato que debe implementar el Handler.
-Establece qué tipo de solicitud recibe y qué tipo de respuesta devuelve.
+IRequestHandler: define el contrato, establece qué solicitud recibe 
+(IRequest<Command + Result>) y qué tipo de respuesta debe devolver.
 
-MediatR utiliza este contrato para identificar el Handler correspondiente.
-DI proporciona la instancia del Handler y sus dependencias.
+Se utiliza este contrato para identificar el Handler correspondiente. La clase (handler) 
+depende del contrato y no de una implementación concreta (DIP), 
+no instancia niguna clase dentro de si misma. Mediante DI se proporciona 
+la instancia correspondiente.
 
-CrearPedidoResult:
-Debe coincidir con el tipo de respuesta declarado por
-CrearPedidoCommand mediante IRequest<CrearPedidoResult>.
+En el flujo: se envía una instancia de CrearPedidoCommand. MediatR identifica 
+qué Handler implementa el contrato para ese Command (CrearPedidoHandler) y lo ejecuta.
  */
 public class CrearPedidoHandler: IRequestHandler<CrearPedidoCommand, CrearPedidoResult>
 {
@@ -33,14 +32,7 @@ public class CrearPedidoHandler: IRequestHandler<CrearPedidoCommand, CrearPedido
         _domainEventDispatcher = domainEventDispatcher;
     }
 
-    /*
-    Handle:
-    Método definido en el contrato IRequestHandler.
-    Se implementa para ejecutar la lógica correspondiente al Command.
-
-    request: contiene los datos recibidos por el Command.
-    cancellationToken: permite cancelar la operación.
-    */
+ 
     public async Task<CrearPedidoResult> Handle( CrearPedidoCommand request, CancellationToken cancellationToken)
     {
         // 1. Crear el pedido
@@ -62,6 +54,7 @@ public class CrearPedidoHandler: IRequestHandler<CrearPedidoCommand, CrearPedido
 
         // 4. Se registra el evento usando AddDomainEvent()
         pedido.Confirmar(pedido);
+        pedido.AgregarEvento(pedido);
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
         // 5.Despacho del evento

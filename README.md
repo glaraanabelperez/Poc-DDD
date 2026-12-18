@@ -1,12 +1,14 @@
 ﻿
 DESARROLLO Y POC EN PROCESO
 
-📘  ## POC – .NET Core | DDD + CQRS + RabbitMQ + EF Core
+📘  ## POC – .NET Core | DDD + CQRS  + EF Core
 
 
 
 
 ✨ ## Descripción del Proyecto
+
+![Diagrama DDD](docs/ddd.jpg)
 
 Este proyecto es una prueba de concepto (POC) orientada a demostrar una arquitectura limpia y escalable usando:
 
@@ -76,7 +78,7 @@ El controller recibe un POST /products.
 
 El Handler:
 
-Valida reglas.
+Valida reglas
 
 Crea el agregado Pedido.
 

@@ -1,5 +1,5 @@
 using Aplication.Pedidos.Interface;
-using Common;
+using Common.Entidad;
 using Domain.Agregates;
 using Infra.Persistence;
 

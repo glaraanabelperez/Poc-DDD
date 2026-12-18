@@ -1,4 +1,4 @@
-﻿using Common;
+﻿using Common.AggregateManagement;
 
 namespace Domain.Agregates
 {

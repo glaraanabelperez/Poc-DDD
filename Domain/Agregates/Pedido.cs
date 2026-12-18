@@ -11,7 +11,7 @@ Esto permite una arquitectura desacoplada, basada en reglas de negocio cambiante
 y en un lenguaje ubicuo que representa los conceptos del negocio.
 
 */
-using Common;
+using Common.AggregateManagement;
 using Domain.Agregates;
 using Domain.Agregates.Events;
 using Domain.ValueObject;
@@ -36,14 +36,16 @@ namespace Domain.Agregates
         }
 
     
-        public void Confirmar(Pedido pedido) //Confirmacion y uso de eventos de dominio
+        public void Confirmar(Pedido pedido) //Confirmacion
         {
             Confirmado = true;
-            AddDomainEvent(
-                new PedidoConfirmadoDomainEvent(pedido, DateTimeOffset.Now)); //Guarda Evento de la clase padre Agregate
         }
 
-        
+        public void AgregarEvento(Pedido pedido) //Uso de eventos de dominio
+        {
+            AddDomainEvent(
+                new EventoPedidoConfirmado(pedido, DateTimeOffset.Now)); //Guarda Evento de la clase padre Agregate
+        }
 
 
     }

@@ -22,7 +22,7 @@ public sealed class DomainEventDispatcher : IDomainEventDispatcher
 
         foreach (var domainEvent in pedido.DomainEvents.ToArray())
         {
-            if (domainEvent is not PedidoConfirmadoDomainEvent)
+            if (domainEvent is not EventoPedidoConfirmado)
             {
                 throw new NotSupportedException(
                     $"No hay un mapeo para el evento {domainEvent.GetType().Name}.");
