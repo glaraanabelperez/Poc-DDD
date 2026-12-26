@@ -18,9 +18,7 @@ Sin embargo, las entidades internas del agregado no deberían ser accedidas direc
 
 
 
-2. AGGREGATE ROOT Y EVENTOS DE DOMINIO
-
-La clase AggregateRoot puede utilizarse para centralizar la gestión de los eventos de dominio.
+2.  EVENTOS DE DOMINIO
 
 Sus responsabilidades conceptuales son:
 
@@ -29,15 +27,17 @@ Sus responsabilidades conceptuales son:
 - Exponer los eventos para que otra capa los despache.
 - Limpiar los eventos una vez procesados.
 
-Pedido es quien decide cuándo ocurre un hecho relevante del negocio. Por ejemplo, cuando se confirma un pedido, Pedido registra un evento de dominio.
-AggregateRoot administra la colección, pero no decide qué reglas de negocio provocan cada evento.
-El dominio no debería depender de MediatR, Entity Framework Core, SQL Server ni de otras tecnologías externas.
 
 
-*** Pedido hereda de CommonEvent, para acumular eventos, con el metodo AddCommonEvent.
-CommonEvents, guarda todos los eventos bajo el contrato de ICommonEvents.
-Cada evento de dominio implementan la interfaz ICommonEvent, por lo que usando polimorfismo, se pueden almacenar 
-todos los eventos en la misma colección de CommonEvents.
+*** Pedido hereda de CommonEvent, para enviar y acumular eventos, con el metodo AddCommonEvent, 
+en una coleccion de tipo ICommonEvents.
+Pedido es quien decide cuándo ocurre un hecho relevante del negocio. 
+Por ejemplo, cuando se confirma un pedido, Pedido registra un evento de dominio
+
+Todos los eventos del dominio implementan la interfaz ICommonEvent, 
+lo que permite almacenarlos en una misma colección.
+(polimorfismo)
+
 En este caso el evento es EventpedidoConfirmado.
 
 
@@ -46,9 +46,9 @@ En este caso el evento es EventpedidoConfirmado.
 3. (Clase propia) Aplication : DOMAIN EVENT DISPATCHER 
 
 
-DomainEventDispatcherDescontarStock es un componente que coordina el despacho de eventos. 
-Lee los eventos del agregado (Pedido),  determina cómo publicarlos y solicita su procesamiento.
-Usa mediaTr y le manda el pedido confirmado, con una clase que implementINotification de mediaTr.
+DomainEventDispatcherPedidoConfirmado es un componente que coordina el despacho de eventos. 
+Lee los eventos de (Pedido),  determina cómo publicarlos y solicita su procesamiento.
+Usa mediaTr y publica el pedido confirmado, con una clase (PedidoConfirmadoNotification) que implementa INotification de mediaTr.
 
 Los handlers que implementan INotification 
 de tipo PedidoConfirmadoNotification, realizaran su tarea.
@@ -69,7 +69,8 @@ Aporta:
 
 4. IPUBLISHER DE MEDIATR
 
-IPublisher.Publish es una operación proporcionada por MediatR para publicar una notificación dentro del mismo proceso.
+IPublisher.Publish es una operación proporcionada por MediatR para publicar una notificación dentro 
+del mismo proceso.
 
 MediatR busca los handlers registrados para esa notificación y los ejecuta.
 
@@ -84,31 +85,16 @@ MediatR aporta:
 
 
 
-5. DEPENDENCIAS ENTRE CAPAS
-
-La dirección de dependencias esperada es:
-
-- Domain no depende de Application ni de Infraestructura.
-- Application depende de Domain.
-- Infraestructura puede depender de Application y Domain.
-- La API registra y conecta las implementaciones.
 
 
 
-
-
-
-
-
-
-
-6. FLUJO GENERAL DE LA POC
+5. FLUJO GENERAL DE LA POC
 
         El flujo completo es:
 
         1. La API recibe una solicitud para crear un pedido.
         2. Application usa el pedido.
-             2.1. Desde pedido de aplican las reglas.
+             2.1. Desde pedido se aplican las reglas.
 
         3. Infrastructure persiste el pedido mediante ApplicationDbContext.
         4. Aplication, vuelve a usar pedido para guardar los eventos.

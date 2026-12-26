@@ -1,11 +1,4 @@
-﻿/*
-Notas didáctica: Simplificada para facilitar el aprendizaje.
-
-Dominio Arquitectura, contiene las reglas del negocio, que pueden cambiar y crecer con el tiempo.
-Dominio utiliza contratos (interfaces) para comunicarse con otras capas, 
-sin depender de sus implementaciones.
-
-*/
+﻿
 using Common.AggregateManagement;
 using Domain.AggregateRoot.Events;
 using Domain.ValueObject;

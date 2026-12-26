@@ -25,6 +25,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infra", "..\Infra\Infra.csp
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Docs", "Docs", "{130E949A-6436-4DA2-9296-56574CFE5B35}"
 	ProjectSection(SolutionItems) = preProject
+		Diagrama_General_clases.md = Diagrama_General_clases.md
 		Doc.md = Doc.md
 	EndProjectSection
 EndProject
