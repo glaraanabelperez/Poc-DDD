@@ -15,7 +15,7 @@ Persistencia con Entity Framework Core
 Tecnologia .NET 8
 
 
-Flujo:
+
 <img width="330" height="481" alt="image" src="https://github.com/user-attachments/assets/14b9c28f-81ba-4bfc-9a3a-3199bad7e784" />
 
 
