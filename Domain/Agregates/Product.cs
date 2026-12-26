@@ -2,8 +2,9 @@
 
 namespace Domain.Agregates
 {
-    public class Product : AgregateRoot
+    public class Product 
     {
+        public int Id { get; private set; }
         public string Nombre { get; private set; }
         public decimal Precio { get; private set; }
         public bool Discontinuado { get; private set; }

@@ -1,6 +1,5 @@
 using Aplication.Pedidos.Interface;
-using Common.Entidad;
-using Domain.Agregates;
+using Domain.AggregateRoot;
 using Infra.Persistence;
 
 namespace Infra
@@ -14,14 +13,14 @@ namespace Infra
             _context = context;
         }
 
-        public async Task<Entity> AddAsync(Pedido pedido, CancellationToken cancellationToken)
+        public async Task<int> AddAsync(Pedido pedido, CancellationToken cancellationToken)
         {
             ArgumentNullException.ThrowIfNull(pedido);
 
             await _context.Pedidos.AddAsync(pedido, cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
 
-            return pedido;
+            return pedido.Id;
         }
     }
 }

@@ -1,5 +1,5 @@
 using Aplication;
-using Aplication.DomainEvents;
+using Aplication.DomainEventDispatcher;
 using Aplication.Pedidos.Interface;
 using Infra;
 using Infra.Persistence;
@@ -22,9 +22,8 @@ builder.Services.AddMediatR(cfg =>
         typeof(ApplicationAssemblyMarker).Assembly);
 });
 
-builder.Services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
-builder.Services.AddScoped<IUnitOfWork>(serviceProvider =>
-serviceProvider.GetRequiredService<ApplicationDbContext>());
+builder.Services.AddScoped<IDomainEventDispatcherPedidoConfirmado, DomainEventDispatcherPedidoConfirmado>();
+
 
 
 //Infra

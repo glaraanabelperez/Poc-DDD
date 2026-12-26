@@ -1,17 +1,13 @@
-﻿using Common.Entidad;
-
+﻿
 namespace Domain.Agregates
 {
-    /*
- * PedidoItem:
- * Forma parte del agregado Pedido.
- * Relación de composición: el Pedido contiene y administra sus ítems.
- * Los ítems se modifican a través de la raíz del agregado (Pedido).
- */
+
     public class PedidoItems
     {
-        public class PedidoItem : Entity
+        public class PedidoItem
         {
+            public int Id { get; private set; }
+
             public int ProductoId { get; private set; }
 
             public int Cantidad { get; private set; }

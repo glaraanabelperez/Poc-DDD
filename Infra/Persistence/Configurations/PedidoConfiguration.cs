@@ -1,4 +1,4 @@
-using Domain.Agregates;
+using Domain.AggregateRoot;
 using Domain.ValueObject;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

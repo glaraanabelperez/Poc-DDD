@@ -1,10 +1,9 @@
-﻿using Common.Entidad;
-using Domain.Agregates;
+﻿using Domain.AggregateRoot;
 
 namespace Aplication.Pedidos.Interface
 {
     public interface IPedidoRepository
     {
-       public Task<Entity> AddAsync(Pedido pedido, CancellationToken cancellationToken);
+       public Task<int> AddAsync(Pedido pedido, CancellationToken cancellationToken);
     }
 }

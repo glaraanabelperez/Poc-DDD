@@ -1,12 +1,11 @@
-using Aplication.Pedidos.Interface;
 using Aplication.Pedidos.Notifications;
 using MediatR;
 
 namespace Application.Pedidos.Handler;
 
-public sealed class DescontarStockHandler : INotificationHandler<PedidoConfirmadoNotification>
+public sealed class PedidoConfirmadoEnviarHandler : INotificationHandler<PedidoConfirmadoNotification>
 {
-    public DescontarStockHandler(){}
+    public PedidoConfirmadoEnviarHandler(){}
 
     public async Task Handle(
 

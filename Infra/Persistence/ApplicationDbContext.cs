@@ -1,11 +1,11 @@
-using Aplication.Pedidos.Interface;
+using Domain.AggregateRoot;
 using Domain.Agregates;
 using Microsoft.EntityFrameworkCore;
 using static Domain.Agregates.PedidoItems;
 
 namespace Infra.Persistence;
 
-public class ApplicationDbContext : DbContext, IUnitOfWork
+public class ApplicationDbContext : DbContext
 {
     public DbSet<Pedido> Pedidos => Set<Pedido>();
     public DbSet<PedidoItem> PedidoItems => Set<PedidoItem>();

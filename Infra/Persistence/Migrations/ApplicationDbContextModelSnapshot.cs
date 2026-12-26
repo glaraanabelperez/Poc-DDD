@@ -30,6 +30,9 @@ namespace Infra.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("Confirmado")
                         .HasColumnType("bit");
 
@@ -38,6 +41,9 @@ namespace Infra.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)")
                         .HasColumnName("FormaPago");
+
+                    b.Property<int>("_cantTotal")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

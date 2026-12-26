@@ -5,6 +5,6 @@ using MediatR;
 namespace Aplication.Pedidos.Command
 {
 
-    public record CrearPedidoCommand(FormaPago formaPago ,List<CrearPedidoItemDto> Items ) 
+    public record CrearPedidoCommand(int clienteId, List<CrearPedidoItemDto> Items, FormaPago formaPago ) 
         : IRequest<CrearPedidoResult>;
 }

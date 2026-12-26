@@ -26,6 +26,5 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .HasColumnName("Cantidad")
             .IsRequired();
 
-        builder.Ignore(product => product.DomainEvents);
     }
 }
