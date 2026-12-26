@@ -1,7 +1,7 @@
-﻿
+
 DESARROLLO Y POC EN PROCESO
 
-📘  ## POC – .NET Core | DDD + CQRS  + EF Core
+📘  ## POC – .NET Core | DDD + CQRS + EF Core
 
 
 
